@@ -1,6 +1,9 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 from ultralytics import YOLO
+import random
+
+seed = random.randint(0, 2**32 - 1)
 
 def save_loss_curve(run_dir):
 	"""ploting box loss and class loss per epoch from results.csv"""
@@ -51,8 +54,11 @@ def train_model(dataset_yaml, output_dir, epochs, batch, imgsz, device, optimize
 		name = output_dir.name, 
 		exist_ok = True, 
 		plots = False,   # overflødig, dont need for training curve, since we plot it manually
+		seed = seed,
+		deterministic = True,
 		**options,
 	)
+	print(f"Training with seed {seed}")
 
 	curve_path = save_loss_curve(output_dir)
 	if wandb_run is not None and curve_path is not None:
